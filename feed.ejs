@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Instagram Feed</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="feed-container">
+
+        <h2>Instagram Feed</h2>
+
+        <div style="text-align:center; margin-bottom:20px;">
+            <a href="/create?token=<%= token %>"
+                style="padding:10px 20px; background:#ff416c; color:white; border-radius:8px; text-decoration:none;">
+                + Create Post
+            </a>
+        </div>
+
+        <% if(posts.length===0) { %>
+            <p style="text-align:center;">No posts yet 🚀</p>
+            <% } %>
+
+                <% posts.forEach(post=> { %>
+                    <div class="post-card">
+
+                        <h3>
+                            <%= post.title %>
+                        </h3>
+
+                        <img src="/uploads/<%= post.image %>" />
+
+                        <% if(post.userId===userId) { %>
+                            <div style="margin-top:10px;">
+                                <a class="delete-btn" href="/delete/<%= post.id %>?token=<%= token %>">
+                                    Delete
+                                </a>
+                            </div>
+                            <% } %>
+
+                    </div>
+                    <% }) %>
+
+                        <div class="pagination" style="text-align:center;">
+                            <% for(let i=1; i <=totalPages; i++) { %>
+                                <a href="/feed?page=<%= i %>&token=<%= token %>">
+                                    <%= i %>
+                                </a>
+                                <% } %>
+                        </div>
+
+    </div>
+
+</body>
+
+</html>
